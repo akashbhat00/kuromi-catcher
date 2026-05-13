@@ -47,6 +47,7 @@ const kuromi = {
   bucketLeft()  { return this.x - 30; },
   bucketRight() { return this.x + 30; },
   bucketTop()   { return this.y + 35; },
+  charTop()     { return this.y - 35; },
 
   update() {
     if (keys['ArrowLeft'])  this.x = Math.max(45, this.x - this.speed);
@@ -168,7 +169,7 @@ class Flower {
 
   isCaught() {
     return (
-      this.y >= kuromi.bucketTop() - 10 &&
+      this.y >= kuromi.charTop() &&
       this.y <= kuromi.bucketTop() + 14 &&
       this.x >= kuromi.bucketLeft() &&
       this.x <= kuromi.bucketRight()
